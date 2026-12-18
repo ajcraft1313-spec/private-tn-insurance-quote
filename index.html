@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tennessee Coverage Survey. Tell us what coverage you're exploring and request a follow-up.">
+<title>Tennessee Coverage Survey</title>
+<style>
+:root{--navy:#203449;--blue:#426b86;--pale:#edf3f6;--ink:#253342;--muted:#647383;--line:#d9e1e7;--bg:#f5f7f8;--white:#fff;--danger:#a12c2c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.nav{max-width:900px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--navy);font-weight:850;letter-spacing:.2px}
+.mark{width:38px;height:38px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:20px}
+.nav small{display:block;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:1.2px}
+.nav a{color:var(--navy);text-decoration:none;font-size:13px;font-weight:750}
+main{max-width:900px;margin:38px auto;padding:0 20px 55px}
+.intro{text-align:center;max-width:690px;margin:0 auto 26px}
+.eyebrow{color:var(--blue);font-size:11px;font-weight:850;letter-spacing:1.7px;text-transform:uppercase}
+h1{font-size:clamp(31px,5vw,45px);line-height:1.1;letter-spacing:-1.3px;color:var(--navy);margin:10px 0}
+.intro p{color:var(--muted);font-size:15px;margin:0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:0 10px 30px rgba(28,50,68,.06);overflow:hidden}
+.panel-head{padding:20px 27px 17px;border-bottom:1px solid var(--line)}
+.progress-top{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px;font-weight:750;margin-bottom:9px}
+.track{height:7px;background:#e9eef1;border-radius:20px;overflow:hidden}
+.fill{height:100%;width:20%;background:var(--blue);transition:width .2s}
+.step{display:none;padding:27px}
+.step.active{display:block}
+.step h2{color:var(--navy);font-size:24px;letter-spacing:-.5px;margin:0 0 5px}
+.hint{color:var(--muted);margin:0 0 22px;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field.full{grid-column:1/-1}
+label.legend{display:block;color:var(--navy);font-size:13px;font-weight:800;margin-bottom:7px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5dd;border-radius:9px;background:#fff;color:var(--ink);font:inherit}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #a8c6d8;outline-offset:2px}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.choice label{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:10px;padding:13px;min-height:55px;cursor:pointer;font-weight:700;color:var(--navy)}
+.choice label:before{content:"";width:17px;height:17px;border:1.5px solid #9cabb9;border-radius:5px;flex:none}
+.choice input[type=radio]+label:before{border-radius:50%}
+.choice input:checked+label{border-color:var(--blue);background:var(--pale);box-shadow:inset 0 0 0 1px var(--blue)}
+.choice input:checked+label:before{background:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 3px white}
+.choice input:focus-visible+label{outline:3px solid #a8c6d8;outline-offset:2px}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:27px}
+button{border:0;border-radius:9px;padding:12px 19px;font:inherit;font-weight:800;cursor:pointer}
+.primary{background:var(--blue);color:#fff}.primary:hover{background:var(--navy)}
+.secondary{background:#edf1f4;color:var(--navy)}
+.edit{background:#edf1f4;color:var(--navy);padding:8px 12px;font-size:12px}
+button:disabled{opacity:.6;cursor:wait}
+.note{background:#f7f9fa;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--muted);font-size:12px;margin-top:17px}
+.consent{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:12px;margin-top:16px}
+.consent input{width:17px;margin-top:2px;flex:none}
+.review-section{border:1px solid var(--line);border-radius:11px;padding:15px;margin:0 0 13px}
+.review-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px}
+.review-heading h3{font-size:15px;color:var(--navy);margin:0}
+.review-values{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.review-item{font-size:13px;overflow-wrap:anywhere}
+.review-item strong{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+.review-item.full{grid-column:1/-1}
+.alert{padding:12px;border-radius:9px;margin:0 0 16px;font-size:13px}
+.alert.error{background:#fff1f1;color:var(--danger);border:1px solid #edcaca}
+.alert.success{background:#eff7f1;color:#245a35;border:1px solid #cfe3d4}
+.status{font-size:13px;color:var(--muted);margin-top:12px}
+.agency-promise{margin:18px auto 0;padding:13px 16px;max-width:650px;border:1px solid #cbd8e0;border-left:5px solid var(--blue);border-radius:10px;background:#fff;text-align:left;color:var(--navy);font-size:13px}
+.agency-promise strong{display:block;font-size:15px;margin-bottom:3px}
+.agency-promise span{display:block;color:var(--muted)}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 28px}
+@media(max-width:600px){main{margin-top:25px;padding-left:13px;padding-right:13px}.panel-head{padding:17px 18px}.step{padding:21px 18px}.grid,.choice-grid,.review-values{grid-template-columns:1fr}.field.full,.review-item.full{grid-column:auto}.nav{padding:12px 14px}.nav a{font-size:11px}.brand{font-size:13px}.actions{gap:8px}.actions button{padding:12px 14px}.review-heading{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="brand"><span class="mark" aria-hidden="true">T</span><span>TENNESSEE COVERAGE SURVEY<small>INSURANCE OPTIONS · TENNESSEE</small></span></div>
+  <a href="tel:4232063393">Questions? Call 423-206-3393</a>
+</div></header>
+<main>
+  <div class="intro"><div class="eyebrow">A quick coverage check-in</div><h1>What would you like to protect?</h1><p>Answer a few short questions about the insurance you're interested in. Review your answers before submitting your request.</p><div class="agency-promise"><strong>One agency. Multiple insurance carriers. One point of contact.</strong><span>You'll work with one insurance professional who can explore options from multiple carriers. You won't be passed around to a bunch of different agencies or receive calls from a list of companies.</span></div></div>
+  <div class="panel">
+    <div class="panel-head" id="progressHeader">
+      <div class="progress-top"><span id="stepLabel">Step 1 of 5</span><span id="percent">20% complete</span></div>
+      <div class="track" role="progressbar" aria-label="Survey progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" id="progressBar"><div class="fill" id="progress"></div></div>
+    </div>
+    <form id="survey" novalidate>
+      <section class="step active" data-step="1" aria-labelledby="coverageTitle">
+        <h2 id="coverageTitle">What type of coverage are you exploring?</h2><p class="hint">Select all that apply.</p>
+        <div class="choice-grid">
+          <div class="choice"><input id="auto" type="checkbox" name="coverage" value="Auto insurance"><label for="auto">Auto insurance</label></div>
+          <div class="choice"><input id="home" type="checkbox" name="coverage" value="Homeowners"><label for="home">Homeowners</label></div>
+          <div class="choice"><input id="renters" type="checkbox" name="coverage" value="Renters"><label for="renters">Renters</label></div>
+          <div class="choice"><input id="life" type="checkbox" name="coverage" value="Life insurance"><label for="life">Life insurance</label></div>
+          <div class="choice"><input id="business" type="checkbox" name="coverage" value="Business"><label for="business">Business</label></div>
+          <div class="choice"><input id="other" type="checkbox" name="coverage" value="Other / not sure"><label for="other">Other / not sure</label></div>
+        </div>
+        <div class="actions"><span></span><button type="button" class="primary" data-action="next">Continue →</button></div>
+      </section>
+
+      <section class="step" data-step="2" id="vehicleStep" aria-labelledby="vehicleTitle">
+        <h2 id="vehicleTitle">Tell us about your vehicle</h2><p class="hint">Since you selected auto insurance, please provide the vehicle details below.</p>
+        <div class="grid">
+          <div class="field"><label class="legend" for="vehicleYear">Vehicle year *</label><input id="vehicleYear" name="vehicleYear" type="number" inputmode="numeric" min="1900" max="2027" placeholder="e.g. 2022"></div>
+          <div class="field"><label class="legend" for="vehicleMake">Vehicle make *</label>
+            <select id="vehicleMake" name="vehicleMake">
+              <option value="">Select a make</option>
+              <option>Acura</option><option>Alfa Romeo</option><option>Audi</option><option>BMW</option><option>Buick</option><option>Cadillac</option><option>Chevrolet</option><option>Chrysler</option><option>Dodge</option><option>Fiat</option><option>Ford</option><option>Genesis</option><option>GMC</option><option>Honda</option><option>Hyundai</option><option>Infiniti</option><option>Jaguar</option><option>Jeep</option><option>Kia</option><option>Land Rover</option><option>Lexus</option><option>Lincoln</option><option>Mazda</option><option>Mercedes-Benz</option><option>Mercury</option><option>MINI</option><option>Mitsubishi</option><option>Nissan</option><option>Polestar</option><option>Porsche</option><option>Ram</option><option>Rivian</option><option>Subaru</option><option>Tesla</option><option>Toyota</option><option>Volkswagen</option><option>Volvo</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field full" id="vehicleMakeOtherWrap" hidden><label class="legend" for="vehicleMakeOther">Enter vehicle make *</label><input id="vehicleMakeOther" name="vehicleMakeOther" placeholder="Type the vehicle make"></div>
+          <div class="field full"><label class="legend" for="vehicleModel">Vehicle model *</label><input id="vehicleModel" name="vehicleModel" placeholder="e.g. F-150, Camry, CR-V"></div>
+        </div>
+        <div class="actions"><button type="button" class="secondary" data-action="back">← Back</button><button type="button" class="primary" data-action="next">Continue →</button></div>
+      </section>
+
+      <section class="step" data-step="3" aria-labelledby="locationTitle">
+        <h2 id="locationTitle">A little about your location</h2><p class="hint">Please complete your address. If you do not have an apartment or unit number, enter “N/A”.</p>
+        <div class="grid">
+          <div class="field"><label class="legend" for="street">Street address *</label><input id="street" name="street" autocomplete="address-line1" required></div>
+          <div class="field"><label class="legend" for="unit">Apartment/unit *</label><input id="unit" name="unit" autocomplete="address-line2" placeholder="Enter N/A if none" required></div>
+          <div class="field"><label class="legend" for="city">City *</label><input id="city" name="city" autocomplete="address-level2" required></div>
+          <div class="field"><label class="legend" for="zip">Tennessee ZIP code *</label><input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="e.g. 37601" required></div>
+          <div class="field full" id="homeOccupancyWrap" hidden>
+            <label class="legend" for="homeOccupancy">Do you own or rent the home? *</label>
+            <select id="homeOccupancy" name="homeOccupancy">
+              <option value="">Select one</option>
+              <option value="Own">Own</option>
+              <option value="Rent">Rent</option>
+            </select>
+          </div>
+          <div class="field full"><label class="legend" for="resident">Do you currently live in Tennessee? *</label><select id="resident" name="resident" required><option value="">Choose one</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+        </div>
+        <div class="actions"><button type="button" class="secondary" data-action="back">← Back</button><button type="button" class="primary" data-action="next">Continue →</button></div>
+      </section>
+
+      <section class="step" data-step="4" aria-labelledby="situationTitle">
+        <h2 id="situationTitle">Your coverage situation</h2><p class="hint">Both questions are required.</p>
+        <div class="field">
+          <label class="legend">When are you looking to obtain coverage? *</label>
+          <div class="choice-grid">
+            <div class="choice"><input id="timingNow" type="radio" name="timing" value="As soon as possible" required><label for="timingNow">As soon as possible</label></div>
+            <div class="choice"><input id="timingShop" type="radio" name="timing" value="Just shopping around" required><label for="timingShop">Just shopping around</label></div>
+          </div>
+        </div>
+        <div class="field" style="margin-top:20px">
+          <label class="legend">Are you currently insured? *</label>
+          <div class="choice-grid">
+            <div class="choice"><input id="insuredYes" type="radio" name="insured" value="Yes" required><label for="insuredYes">Yes</label></div>
+            <div class="choice"><input id="insuredNo" type="radio" name="insured" value="No" required><label for="insuredNo">No</label></div>
+          </div>
+        </div>
+        <div class="actions"><button type="button" class="secondary" data-action="back">← Back</button><button type="button" class="primary" data-action="next">Continue →</button></div>
+      </section>
+
+      <section class="step" data-step="5" aria-labelledby="contactTitle">
+        <h2 id="contactTitle">Personal Info</h2><p class="hint">Tell us how to reach you. You'll work with one insurance professional at Craft Insurance Agency, which can compare options from multiple carriers.</p>
+        <div class="agency-promise"><strong>One agency. Multiple carriers. One person to work with.</strong><span>Your information comes to Craft Insurance Agency. You won't be distributed to a bunch of different agencies or have multiple companies calling and texting you. One insurance professional will be your point of contact.</span></div>
+        <div class="grid" style="margin-top:18px">
+          <div class="field"><label class="legend" for="first">First name *</label><input id="first" name="first" autocomplete="given-name" required></div>
+          <div class="field"><label class="legend" for="last">Last name *</label><input id="last" name="last" autocomplete="family-name" required></div>
+          <div class="field"><label class="legend" for="dob">Date of birth *</label><input id="dob" name="dob" type="date" autocomplete="bday" required></div>
+          <div class="field"><label class="legend" for="phone">Phone number *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+          <div class="field"><label class="legend" for="email">Email address *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label class="legend" for="premium">Current insurance premium (optional)</label><input id="premium" name="premium" inputmode="decimal" placeholder="e.g. $185/month"></div>
+          <div class="field full"><label class="legend" for="contact">Preferred contact method *</label><select id="contact" name="contact" required><option value="">Choose one</option><option>Phone call</option><option>Text message</option><option>Email</option></select></div>
+          <div class="field full"><label class="legend" for="details">Additional comments (optional)</label><textarea id="details" name="details" rows="3" placeholder="Share a brief note. Please don't include sensitive personal or financial information."></textarea></div>
+        </div>
+        <label class="consent"><input type="checkbox" id="consent" name="consent" required><span>I give permission for my information to be shared with Craft Insurance Agency, a Farmers Insurance agency, and agree that its representatives may contact me about this request using my selected contact method. I understand this is an inquiry, not an application or confirmation of coverage. *</span></label>
+        <div class="note">Your information will be shared with Craft Insurance Agency, a Farmers Insurance agency, to respond to your inquiry. Do not enter Social Security numbers, driver's license numbers, payment information, or detailed health information.</div>
+        <div class="actions"><button type="button" class="secondary" data-action="back">← Back</button><button type="button" class="primary" data-action="review">Review My Answers →</button></div>
+      </section>
+
+      <section class="step" data-step="6" aria-labelledby="reviewTitle">
+        <h2 id="reviewTitle">Review your answers</h2><p class="hint">Check the information below. Use Edit to make a correction before submitting.</p>
+        <div id="reviewContent"></div>
+        <div class="note">One agency, multiple carriers, and one point of contact. When you select Submit Survey, your answers will be securely sent to Craft Insurance Agency for follow-up.</div>
+        <div class="actions"><button type="button" class="secondary" data-action="back">← Back</button><button type="submit" class="primary" id="submitButton">Submit Survey</button></div>
+        <p id="submitStatus" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="step" data-step="7" aria-labelledby="thanksTitle">
+        <div class="alert success"><h2 id="thanksTitle" style="margin:0 0 6px">Thank you!</h2><p style="margin:0">Your survey has been submitted successfully. Craft Insurance Agency has received your request and one insurance professional will be your point of contact.</p></div>
+      </section>
+
+      <!-- Honeypot spam field: keep empty; legitimate visitors never see it. -->
+      <div class="hp" aria-hidden="true"><label for="website">Leave this field blank</label><input id="website" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+    </form>
+  </div>
+</main>
+<footer>Craft Insurance Agency · A Farmers Insurance agency · Tennessee<br>This survey is for general inquiry purposes. Coverage, eligibility, terms, and availability vary.</footer>
+<script>
+/*
+  Formspree receives survey submissions at the configured endpoint.
+  Never put private API keys in this front-end file.
+*/
+const SUBMISSION_ENDPOINT = "https://formspree.io/f/xjyregne";
+const form = document.getElementById("survey");
+const steps = [...document.querySelectorAll(".step")];
+let current = 1;
+let submitting = false;
+const autoSelected = () => [...form.querySelectorAll('input[name="coverage"]:checked')].some(x => x.value === "Auto insurance");
+const sequence = () => autoSelected() ? [1,2,3,4,5,6] : [1,3,4,5,6];
+const visibleSequence = sequence();
+function showStep(n) {
+  current = n;
+  steps.forEach(s => s.classList.toggle("active", Number(s.dataset.step) === n));
+  const seq = sequence();
+  const idx = seq.indexOf(n);
+  const percent = n === 7 ? 100 : Math.round((idx + 1) / seq.length * 100);
+  document.getElementById("stepLabel").textContent = n === 7 ? "Completed" : `Step ${idx + 1} of ${seq.length}`;
+  document.getElementById("percent").textContent = `${percent}% complete`;
+  document.getElementById("progress").style.width = `${percent}%`;
+  document.getElementById("progressBar").setAttribute("aria-valuenow", percent);
+  document.getElementById("progressHeader").style.display = n === 7 ? "none" : "";
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+function value(name) {
+  const el = form.elements[name];
+  if (!el) return "";
+  if (el instanceof RadioNodeList) return el.value || "";
+  return el.value || "";
+}
+function selectedCoverage() {
+  return [...form.querySelectorAll('input[name="coverage"]:checked')].map(x => x.value);
+}
+function selectedMake() {
+  return value("vehicleMake") === "Other" ? value("vehicleMakeOther") : value("vehicleMake");
+}
+function validateStep(stepNumber) {
+  if (stepNumber === 1 && !selectedCoverage().length) {
+    alert("Please select at least one type of coverage."); return false;
+  }
+
+  if (stepNumber === 2 && autoSelected()) {
+    const year = document.getElementById("vehicleYear");
+    const make = document.getElementById("vehicleMake");
+    const model = document.getElementById("vehicleModel");
+    const other = document.getElementById("vehicleMakeOther");
+    if (!year.value || !year.checkValidity()) { year.reportValidity(); return false; }
+    if (!make.value) { make.reportValidity(); return false; }
+    if (make.value === "Other" && !other.value.trim()) { other.reportValidity(); return false; }
+    if (!model.value.trim()) { model.reportValidity(); return false; }
+  }
+  if (stepNumber === 3 && (document.getElementById("home").checked || document.getElementById("auto").checked)) {
+    const occupancy = document.getElementById("homeOccupancy");
+    if (!occupancy.value) { occupancy.reportValidity(); return false; }
+  }
+  if (stepNumber === 3) {
+    for (const id of ["street","unit","city","zip","resident"]) {
+      const el = document.getElementById(id);
+      if (!el.checkValidity()) { el.reportValidity(); return false; }
+    }
+  }
+  if (stepNumber === 4) {
+    if (!value("timing")) { alert("Please answer when you are looking to obtain coverage."); return false; }
+    if (!value("insured")) { alert("Please tell us whether you are currently insured."); return false; }
+  }
+  if (stepNumber === 5) {
+    for (const id of ["first","last","dob","phone","contact"]) {
+      const el = document.getElementById(id);
+      if (!el.checkValidity()) { el.reportValidity(); return false; }
+    }
+    if (new Date(document.getElementById("dob").value + "T00:00:00") > new Date()) {
+      alert("Date of birth cannot be in the future."); document.getElementById("dob").focus(); return false;
+    }
+    if (!document.getElementById("email").checkValidity()) { document.getElementById("email").reportValidity(); return false; }
+    if (!document.getElementById("consent").checked) {
+      alert("Please check the contact permission box to continue."); return false;
+    }
+  }
+  return true;
+}
+function nextStep() {
+  if (!validateStep(current)) return;
+  const seq = sequence();
+  const idx = seq.indexOf(current);
+  showStep(seq[Math.min(idx + 1, seq.length - 1)]);
+}
+function prevStep() {
+  const seq = sequence();
+  const idx = seq.indexOf(current);
+  showStep(seq[Math.max(idx - 1, 0)]);
+}
+function escapeHtml(input) {
+  return String(input ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function reviewItem(label, val, full=false) {
+  return `<div class="review-item${full ? " full" : ""}"><strong>${escapeHtml(label)}</strong>${escapeHtml(val || "Not provided")}</div>`;
+}
+function renderReview() {
+  const address = [value("street"), value("unit") ? "Unit " + value("unit") : "", value("city"), value("zip")].filter(Boolean).join(", ");
+  let vehicleSection = "";
+  if (autoSelected()) {
+    vehicleSection = `<section class="review-section"><div class="review-heading"><h3>Vehicle details</h3><button type="button" class="edit" data-edit="2">Edit</button></div><div class="review-values">${reviewItem("Year", value("vehicleYear"))}${reviewItem("Make", selectedMake())}${reviewItem("Model", value("vehicleModel"))}</div></section>`;
+  }
+  document.getElementById("reviewContent").innerHTML = `
+    <section class="review-section"><div class="review-heading"><h3>Coverage types</h3><button type="button" class="edit" data-edit="1">Edit</button></div><div class="review-values">${reviewItem("Selected coverage", selectedCoverage().join(", "), true)}</div></section>
+    ${vehicleSection}
+    <section class="review-section"><div class="review-heading"><h3>Location</h3><button type="button" class="edit" data-edit="3">Edit</button></div><div class="review-values">${reviewItem("Address", address, true)}${(document.getElementById("home").checked || document.getElementById("auto").checked) ? reviewItem("Own or rent", value("homeOccupancy")) : ""}${reviewItem("Tennessee resident", value("resident"))}</div></section>
+    <section class="review-section"><div class="review-heading"><h3>Coverage situation</h3><button type="button" class="edit" data-edit="4">Edit</button></div><div class="review-values">${reviewItem("When seeking coverage", value("timing"))}${reviewItem("Currently insured", value("insured"))}</div></section>
+    <section class="review-section"><div class="review-heading"><h3>Personal Info</h3><button type="button" class="edit" data-edit="5">Edit</button></div><div class="review-values">${reviewItem("First name", value("first"))}${reviewItem("Last name", value("last"))}${reviewItem("Date of birth", value("dob"))}${reviewItem("Phone", value("phone"))}${reviewItem("Email", value("email"))}${reviewItem("Current premium", value("premium"))}${reviewItem("Preferred contact", value("contact"))}${reviewItem("Additional comments", value("details"), true)}${reviewItem("Contact permission", document.getElementById("consent").checked ? "Yes" : "No", true)}</div></section>`;
+}
+function updateHomeOccupancyVisibility() {
+  const selected = document.getElementById("home").checked || document.getElementById("auto").checked;
+  const wrap = document.getElementById("homeOccupancyWrap");
+  const select = document.getElementById("homeOccupancy");
+  wrap.hidden = !selected;
+  select.required = selected;
+  if (!selected) select.value = "";
+}
+document.getElementById("home").addEventListener("change", updateHomeOccupancyVisibility);
+document.getElementById("auto").addEventListener("change", updateHomeOccupancyVisibility);
+document.getElementById("vehicleMake").addEventListener("change", () => {
+  const isOther = value("vehicleMake") === "Other";
+  const wrap = document.getElementById("vehicleMakeOtherWrap");
+  const input = document.getElementById("vehicleMakeOther");
+  wrap.hidden = !isOther;
+  input.required = isOther;
+  if (!isOther) input.value = "";
+});
+document.addEventListener("click", e => {
+  const action = e.target.closest("[data-action]")?.dataset.action;
+  if (action === "next") nextStep();
+  if (action === "back") prevStep();
+  if (action === "review") {
+    if (validateStep(5)) { renderReview(); showStep(6); }
+  }
+  const edit = e.target.closest("[data-edit]")?.dataset.edit;
+  if (edit) showStep(Number(edit));
+});
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (current !== 6 || submitting) return;
+  const checks = [1,2,3,4,5].filter(n => n !== 2 || autoSelected());
+  for (const n of checks) {
+    if (!validateStep(n)) { showStep(n); return; }
+  }
+  if (document.getElementById("website").value.trim()) return;
+  const status = document.getElementById("submitStatus");
+  const button = document.getElementById("submitButton");
+  if (!SUBMISSION_ENDPOINT) {
+    status.textContent = "Submission is not configured yet. The site owner must connect a secure form service or CRM before this survey can accept submissions.";
+    return;
+  }
+  submitting = true;
+  button.disabled = true;
+  button.textContent = "Submitting…";
+  status.textContent = "Sending your survey securely…";
+  const payload = {
+    coverage: selectedCoverage(),
+    home_occupancy: (document.getElementById("home").checked || document.getElementById("auto").checked) ? value("homeOccupancy") : "",
+    vehicle_year: autoSelected() ? value("vehicleYear") : "",
+    vehicle_make: autoSelected() ? selectedMake() : "",
+    vehicle_model: autoSelected() ? value("vehicleModel") : "",
+    street: value("street"), unit: value("unit"), city: value("city"),
+    zip: value("zip"), tennessee_resident: value("resident"),
+    timing: value("timing"), currently_insured: value("insured"),
+    first_name: value("first"), last_name: value("last"), date_of_birth: value("dob"),
+    phone: value("phone"), email: value("email"), current_premium: value("premium"),
+    preferred_contact: value("contact"), additional_comments: value("details"),
+    contact_permission: document.getElementById("consent").checked,
+    agency: "Craft Insurance Agency, a Farmers Insurance agency",
+    _replyto: value("email"),
+    _gotcha: document.getElementById("website").value,
+    _subject: "New Tennessee Coverage Survey submission"
+  };
+  try {
+    const response = await fetch(SUBMISSION_ENDPOINT, {
+      method: "POST",
+      headers: {"Content-Type":"application/json", "Accept":"application/json"},
+      body: JSON.stringify(payload)
+    });
+    if (!response.ok) throw new Error("Submission service rejected request");
+    showStep(7);
+  } catch (err) {
+    status.textContent = "We couldn't confirm your submission. Your answers are still on this page. Please try again or call 423-206-3393.";
+    button.disabled = false;
+    button.textContent = "Submit Survey";
+    submitting = false;
+  }
+});
+showStep(1);
+</script>
+</body>
+</html>
